@@ -35,6 +35,7 @@ for item in range(len(my_list)):
     else:
         my_not_friend_list.append(my_list[item])
 
+
 # Вивід результатів
 print("Усі товари з обох списків: ", all_list)
 print("Усі товари з обох списків, але без повторень: ", all_list_unique)
