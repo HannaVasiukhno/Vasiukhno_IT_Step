@@ -69,14 +69,14 @@
 # Виведіть ціну доставки та загальну ціну до сплати
 
 
-def calculate_delivery(order_price):
-    if order_price >= 1000:
-        result = 0
-    else:
-        result = 80
-    return result
-
-
+# def calculate_delivery(order_price):
+#     if order_price >= 1000:
+#         result = 0
+#     else:
+#         result = 80
+#     return result
+#
+#
 def get_positive_number(prompt):
     while True:
         user_order = int(input(prompt))
@@ -87,6 +87,76 @@ def get_positive_number(prompt):
             print("Число не може бути від'ємне")
 
 
-order = get_positive_number("Введіть вартість замовлення: ")
-delivery = calculate_delivery(order)
-print("Сума замовлення - ", order, "\nСума доставки - ", delivery)
+#
+# order = get_positive_number("Введіть вартість замовлення: ")
+# delivery = calculate_delivery(order)
+# print("Сума замовлення - ", order, "\nСума доставки - ", delivery)
+
+
+# Завдання 5
+# Напишіть функцію, яка відображає горизонтальну або
+# вертикальну лінію.
+# Параметри:
+# ● int - довжина лінії
+# ● str - символ для заповнення
+# ● bool - логічна змінна(назвіть її is_horizontal) чи
+# робити лінію горизонтальною
+# Приклад роботи:
+# ● ім’я_функції(7, “*”, True) – горизонтальна лінія з
+# семи зірочок
+# ● ім’я_функції(5, “|”, False) – вертикальна лінія з 5
+# паличок
+#
+# def line (length, symb, is_horizontal):
+#     if is_horizontal:
+#         print(symb*length)
+#     else:
+#         print("\n".join([symb] * length))
+#
+# line(6, "|", False)
+
+# Завдання 6
+# У кінотеатрі діє акція, при купівлі від 4 квитків
+# знижка 10%
+# У кінотеатрі також є 2 види квитків:
+# ● звичайний – 150 грн
+# ● VIP – 250 грн
+# Напишіть функцію яка повертає вартість замовлення
+# Параметри:
+# ● int – кількість квитків
+# ● str – тип квитків(звичайний або VIP)
+# Результат: float, вартість покупки
+# З допомогою цієї функції(та можливо функцій з
+# попередніх завдань) напишіть програму
+# Програма має такі опції
+# 1. показати ціни на квитки
+# 2. купити квитки
+# 3. вихід
+# Користувач обирає варіант з меню поки не натисне
+# вихід
+# За потреби можете написати додаткові функції
+
+
+def ticket_cost(amount, ticket_type):
+    if ticket_type == "VIP":
+        cost = amount * 250
+    else:
+        cost = amount * 150
+
+    if amount > 4:
+        cost = cost - (cost / 100 * 10)
+
+    return cost
+
+
+while True:
+    choice = int(input("1. показати ціни на квитки\n2. купити квитки\n3. вихід\n"))
+    if choice == 3:
+        break
+    elif choice == 1:
+        print("Звичайний – 150 грн\nVIP – 250 грн")
+    elif choice == 2:
+        amount = get_positive_number("Введіть кількість білетів: ")
+        ticket_type = input("Введіть тип білетів (VIP/notVIP)")
+        cost = ticket_cost(amount, ticket_type)
+        print("До сплати: ", cost, " грн")
