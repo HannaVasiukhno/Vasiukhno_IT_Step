@@ -61,24 +61,104 @@
 # в закладі
 
 
-def coffee_order(
-    name: str,
-    size: str,
-    milk: str = "Без молока",
-    sugar: int = 0,
-    take_away: bool = False,
-):
-    print(f"Товар: {name}")
-    print(f"Розмір: {size}")
-    print(f"Молоко: {milk}")
-    print(f"Цукор: {sugar}")
+# def coffee_order(
+#     name: str,
+#     size: str,
+#     milk: str = "Без молока",
+#     sugar: int = 0,
+#     take_away: bool = False,
+# ):
+#     print(f"Товар: {name}")
+#     print(f"Розмір: {size}")
+#     print(f"Молоко: {milk}")
+#
+#     if sugar > 0:
+#         print(f"Цукор: {sugar}")
+#     else:
+#         print("Без цукру")
+#
+#     if take_away:
+#         print("В закладі")
+#     else:
+#         print("З собою")
+#
+#
+# coffee_order("Лате", "середній розмір", "вівсяне молоко", 2)
+#
+# coffee_order(take_away=True, name="Капучино", size="Великий розмір")
 
-    if take_away:
-        print("В закладі")
-    else:
-        print("З собою")
+# Завдання 3
+# Напишіть функцію, яка повертає список речей для
+# подорожі.
+# Параметри:
+# ● int – кількість днів
+# ● str – пора року, за замовчуванням літо
+# ● list – список необхідних речей, за замовчуванням
+# паспорт, зарядка, гроші
+# ● list – список додаткових речей, за замовчуванням
+# порожній список
+# Результат: список з усіма необхідними речами
+# Логіка:
+# ● мають бути усі необхідні речі
+# ● якщо надворі літо, взяти сонцезахисний крем та
+# окуляри
+# ● якщо надворі зима, взяти шапку та рукавиці
+# ● якщо надворі осінь, взяти дощовик
+# ● якщо поїздка більше ніж на тиждень, взяти
+# додатковий одяг
+# ● якщо ще немає, додати додаткові речі
+# Відтестуйте цю функцію з різними наборами
+# параметрів та переконайтесь що вона не змінює списки
+# які ви передаєте як параметри
 
 
-coffee_order("Лате", "середній розмір", "вівсяне молоко", 2)
+# Функція
+def baggage(
+    days: int,
+    season: str = "Літо",
+    necessity: list = None,
+    additions: list = None,
+) -> list:
+    if necessity is None:
+        necessity = ["паспорт", "зарядка", "гроші"]
 
-coffee_order(take_away=True, name="Капучино", size="Великий розмір")
+    # Копіюємо список обов'язкових за замовчуванням речей
+    take_to_travel = necessity.copy()
+
+    # Доповнюємо скопійований список в залежності від умов
+    if season == "Літо":
+        take_to_travel.append("сонцезахисний крем")
+        take_to_travel.append("окуляри")
+    elif season == "Зима":
+        take_to_travel.append("шапка")
+        take_to_travel.append("рукавиці")
+    elif season == "Осінь":
+        take_to_travel.append("дощовик")
+
+    if days > 7:
+        take_to_travel.append("додатковий одяг")
+
+    # Перевіряємо чи є щось в додаткових речах і додаємо якщо раніше не додали
+    if additions is not None:
+        for addition in additions:
+            if addition not in take_to_travel:
+                take_to_travel.append(addition)
+
+    # Перевіряємо щоб точно початковий список не був змінений
+    print(necessity)
+    # Повертаємо список
+    return take_to_travel
+
+# Перевіряємо різні варіанти вводу параметрів функції
+take_to_travel = baggage(
+    20, "Зима", necessity=["пес", "речі пса"], additions=["іграшки", "ліки", "шапка"]
+)
+print(take_to_travel)
+
+take_to_travel = baggage(20)
+print(take_to_travel)
+
+take_to_travel = baggage(
+    additions=["іграшки", "ліки", "шапка"], days=20, necessity=["пес", "речі пса"]
+)
+print(take_to_travel)
