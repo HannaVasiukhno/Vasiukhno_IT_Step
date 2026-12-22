@@ -149,16 +149,13 @@ def baggage(
     # Повертаємо список
     return take_to_travel
 
+
 # Перевіряємо різні варіанти вводу параметрів функції
-take_to_travel = baggage(
-    20, "Зима", necessity=["пес", "речі пса"], additions=["іграшки", "ліки", "шапка"]
-)
+take_to_travel = baggage(20, "Зима", necessity=["пес", "речі пса"], additions=["іграшки", "ліки", "шапка"])
 print(take_to_travel)
 
 take_to_travel = baggage(20)
 print(take_to_travel)
 
-take_to_travel = baggage(
-    additions=["іграшки", "ліки", "шапка"], days=20, necessity=["пес", "речі пса"]
-)
+take_to_travel = baggage(additions=["іграшки", "ліки", "шапка"], days=20, necessity=["пес", "речі пса"])
 print(take_to_travel)

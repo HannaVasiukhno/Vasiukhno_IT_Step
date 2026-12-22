@@ -1,4 +1,5 @@
 import string_utils
+from task_3 import create_snowflake
 
 
 def word_analysis(word: str) -> str:
@@ -12,3 +13,9 @@ def word_analysis(word: str) -> str:
 
 test = word_analysis("Привіт! Як справи? Добре, добре; Слухай: Бувай.")
 print(test)
+
+create_snowflake(style="diamond", color="green", background=None)
+
+create_snowflake(filename="snowflake1.png", background="white", style="lace", color="grey")
+
+create_snowflake(filename="snowflake2.png", background="blue", style="fern", color="yellow")

@@ -19,7 +19,7 @@ def count_vowels(word: str) -> int:
 def if_palindrome(word: str) -> bool:
     word_temp = word.lower().strip()
     word_temp = word_temp[::-1]
-    if word_temp == word_temp[::-1]:
+    if word == word_temp:
         return True
     else:
         return False
