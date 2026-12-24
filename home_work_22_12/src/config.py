@@ -1,0 +1,3 @@
+SYMBOL_X = "X"
+SYMBOL_0 = "O"
+EMPTY_SPACE = " "
